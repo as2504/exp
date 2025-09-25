@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expense Tracker PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div id="auth-section">
+    <button id="loginBtn">Login with Google</button>
+    <button id="logoutBtn" style="display:none;">Logout</button>
+  </div>
+
+  <div id="app" style="display:none;">
+    <nav>
+      <button class="tab-btn" data-tab="add">Add Expense</button>
+      <button class="tab-btn" data-tab="report">Report</button>
+      <button class="tab-btn" data-tab="budget">Budget</button>
+    </nav>
+
+    <section id="add" class="tab active">
+      <h2>Add Expense</h2>
+      <input type="number" id="amount" placeholder="Amount">
+      <select id="category">
+        <option value="">Select Category</option>
+        <option value="Cab">Cab</option>
+        <option value="Lunch">Lunch</option>
+        <option value="Dinner">Dinner</option>
+        <option value="Chai">Chai</option>
+      </select>
+      <input type="text" id="notes" placeholder="Notes (optional)">
+      <button id="saveExpense">Save</button>
+    </section>
+
+    <section id="report" class="tab">
+      <h2>Report</h2>
+      <input type="date" id="fromDate"> to <input type="date" id="toDate">
+      <button id="filterBtn">Filter</button>
+      <canvas id="expenseChart"></canvas>
+      <div id="reportSummary"></div>
+    </section>
+
+    <section id="budget" class="tab">
+      <h2>Budget</h2>
+      <input type="number" id="budgetAmount" placeholder="Set Monthly Budget">
+      <button id="saveBudget">Save Budget</button>
+      <div id="budgetStatus"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
